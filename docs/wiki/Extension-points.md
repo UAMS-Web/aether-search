@@ -40,7 +40,7 @@ Then set `external.provider` to `bing` and put its settings under `external.prov
 
 ## What the add-on does not provide
 
-The add-on registers no commands, permissions or fieldtypes, and no Control Panel screens. Its Control Panel build (`resources/js/cp.js`) is an empty entry point.
+The add-on registers no commands, permissions or field types, and no Control Panel screens. Its Control Panel build (`resources/js/cp.js`) is an empty entry point.
 
 ## Reference
 

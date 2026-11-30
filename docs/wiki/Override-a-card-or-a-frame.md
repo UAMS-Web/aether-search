@@ -34,7 +34,7 @@ Name host partials in the `partials` setting. Each unset key uses a package view
 
 ## Change the layout and route data
 
-`layout` is the layout the search page renders in, and `route_data` is the data its routes hand the cascade (`title`, `breadcrumb_leaf`, `published`, `title_options`). The page is a routeless view with no entry, so `breadcrumb_leaf` supplies the trailing crumb.
+`layout` is the layout the search page renders in, and `route_data` is the data its routes hand the cascade (`title`, `breadcrumb_leaf`, `published`, `title_options`). The page is a view with no route and no entry, so `breadcrumb_leaf` supplies the trailing crumb.
 
 ## Override any other view
 

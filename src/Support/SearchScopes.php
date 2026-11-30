@@ -93,7 +93,7 @@ final class SearchScopes
      * The index a request lands on: the requested one when this page shows it, else `default`.
      *
      * A hidden or unknown handle falls back, so a hand-edited `?index=` cannot reach an
-     * unconfigured index, which throws, or a tab the page does not offer.
+     * index that is not configured, which throws, or a tab the page does not offer.
      *
      * @param  mixed  $requested  The raw `index` query value.
      * @param  string  $siteHandle  The handle of the site the search covers.

@@ -10,22 +10,41 @@
 # `phpcs` and `phpversion` are the tool and the PHP function the same ci-reusable.yml names (the phpcs job and
 # its inputs, the coverage steps), and `strtolower` is the PHP function inside the Pest mutator name
 # `UnwrapStrtolower` that the pcov-setup skill quotes (UAMS-Web/uams-claude-skills#839).
+# This repository's own words, each a name that cannot be reworded (american-english-prose, first category):
+# `alpinejs`, `cweagans`, `pestphp`, `shivammathur` and `vitest` are package, vendor and action names that
+# composer.json, package.json, the CI workflows and the docs cite verbatim; `paratest`, `stache`, `testbench`
+# and `uniqid` are the tool, framework and PHP function names AGENTS.md and the tests use; `uamswp` is the
+# organization handle in rector.php; `searchables` is the Statamic search-index config key the tests set; and
+# `unconfigured` is the first word of the `unconfiguredIndexes()` method name the README and the wiki document.
+# A word only one file uses is an override in cspell.json, not an entry here.
+alpinejs
 ampcode
 cntrl
+cweagans
 frontmatter
 Larastan
 laravel
 Livewire
 multisite
 Packagist
+paratest
 PCOV
+pestphp
 phpcs
 phpstan
 phpunit
 phpversion
+searchables
+shivammathur
 sprintf
+stache
 Statamic
 strtolower
+testbench
 UAMS
+uamswp
+unconfigured
+uniqid
+vitest
 wcag
 worktrees

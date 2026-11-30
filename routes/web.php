@@ -9,7 +9,7 @@ use UAMSWeb\Aether\Search\Http\Controllers\SuggestionsController;
 use UAMSWeb\Aether\Search\ServiceProvider;
 
 // The search page at `/search`, and under each additional site's URL prefix, because the current
-// site comes from the URL and "This site" needs a URL to mean it. Being a routeless view (no
+// site comes from the URL and "This site" needs a URL to mean it. Being a view without a route (no
 // entry), it has no breadcrumb chain, so `breadcrumb_leaf` supplies the trailing crumb.
 $routeData = config('aether-search.route_data');
 $routeData = \is_array($routeData) ? $routeData : [];
