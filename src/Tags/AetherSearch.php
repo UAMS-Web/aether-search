@@ -252,7 +252,7 @@ class AetherSearch extends Tags
      * index when it is requested with a scope root, otherwise `default`.
      *
      * A blank or hand-tampered value falls back to `default` rather than reaching `search:results`
-     * with an unconfigured index, which throws.
+     * with an index that is not configured, which throws.
      */
     public function activeIndex(): string
     {

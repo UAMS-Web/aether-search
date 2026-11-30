@@ -14,7 +14,40 @@
         }
     ],
     "dictionaries": ["project-words"],
-    "overrides": [],
+    // Each entry admits a word in the one file that needs it, and says why: a name or a quoted
+    // identifier that cannot be reworded (american-english-prose, first category).
+    "overrides": [
+        {
+            // Laravel's `assertDontSee()` method name.
+            "filename": "tests/Integration/SearchPageTest.php",
+            "words": ["Dont"]
+        },
+        {
+            // The NICU site handle and name the multisite fixture uses.
+            "filename": "tests/Integration/SiteTreeScopeTest.php",
+            "words": ["NICU"]
+        },
+        {
+            // Google Programmable Search's `gcse-searchresults-only` CSS class, asserted verbatim.
+            "filename": "tests/Integration/ExternalResultsTest.php",
+            "words": ["gcse", "searchresults"]
+        },
+        {
+            // `ungatedJobs()`, the helper this test file exports.
+            "filename": "scripts/remote-ci-gate.test.mjs",
+            "words": ["ungated"]
+        },
+        {
+            // PHP-Parser node and constant names the script's rules match, and its `scanForAssertNarrowings()` function.
+            "filename": "scripts/check-parallel-safe-tests.php",
+            "words": ["ENCAPSED", "NULLSAFE", "Narrowings", "VARARG"]
+        },
+        {
+            // Packagist vendor and package names in the script's worked example.
+            "filename": "scripts/check-slowest-class.php",
+            "words": ["mitydigital", "sitemapamic"]
+        }
+    ],
     // scripts/spell.mjs reads files with --dot so .github/ and .githooks/ are checked, which also makes
     // every other dot-path reachable. Each exclusion below is deliberate.
     // .claude/, .agents/ and .cursor/ hold the files the sync writes: their spelling is checked at

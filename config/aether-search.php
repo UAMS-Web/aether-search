@@ -42,7 +42,7 @@ return [
     /*
     | The type tabs: search index handle => label. `default` is the unified index
     | and the fallback for any handle not listed here, so a tampered `?index=`
-    | never reaches an unconfigured index. Each handle other than `default` must
+    | never reaches an index that is not configured. Each handle other than `default` must
     | be an index in the host's `config/statamic/search.php`.
     */
     'tabs' => [
