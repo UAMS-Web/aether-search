@@ -1,4 +1,4 @@
-Written against v0.4.1.
+Written against v0.4.2.
 
 The scoped-subtree mode searches one part of the site, such as a guide or a knowledge base, instead of the whole index. It is off until the `scoped.index` setting is set.
 

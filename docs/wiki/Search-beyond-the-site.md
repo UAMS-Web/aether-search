@@ -1,4 +1,4 @@
-Written against v0.4.1.
+Written against v0.4.2.
 
 The external results scope is a "search elsewhere" choice beside "This site" and the root site's choice. It hands the query to another search service, whose provider renders the results in place. Google Programmable Search is built in. The scope is off until it is turned on.
 

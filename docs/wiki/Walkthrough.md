@@ -1,4 +1,4 @@
-Written against v0.4.1.
+Written against v0.4.2.
 
 By the end of this page you will have a search page at `/search` that lists results from your search index, with a second type tab and a label above each result of that type.
 

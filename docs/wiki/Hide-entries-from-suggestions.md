@@ -1,4 +1,4 @@
-Written against v0.4.1.
+Written against v0.4.2.
 
 By default the type-ahead suggests every published entry the index returns. To hide the entries a reader may not open, bind a visibility rule, and pair it with a query scope so the results page applies the same rule.
 

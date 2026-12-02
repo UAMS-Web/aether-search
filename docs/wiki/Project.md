@@ -1,4 +1,4 @@
-Written against v0.4.1.
+Written against v0.4.2.
 
 Aether Search is developed in [UAMS-Web/aether-search](https://github.com/UAMS-Web/aether-search). The search code was moved in from `UAMS-Web/uams-statamic`.
 

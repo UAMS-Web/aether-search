@@ -1,4 +1,4 @@
-Written against v0.4.1.
+Written against v0.4.2.
 
 The add-on registers two kinds of route, in `routes/web.php`, loaded by Statamic ahead of the application's own wildcard routes and its catch-all.
 

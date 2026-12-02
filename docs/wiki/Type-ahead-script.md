@@ -1,4 +1,4 @@
-Written against v0.4.1.
+Written against v0.4.2.
 
 The type-ahead is a progressive enhancement: without it the search field is an ordinary input and the form is a plain GET to the page. The add-on ships the script's source but builds no front-end asset for it, so the host imports and bundles it.
 
