@@ -1,4 +1,4 @@
-Written against v0.4.1.
+Written against v0.4.2.
 
 On a multisite Statamic install the search page is registered at `/search` and again under each additional site's URL prefix, for example `/health/search`. The current site comes from the URL, and "This site" needs a URL to mean it.
 

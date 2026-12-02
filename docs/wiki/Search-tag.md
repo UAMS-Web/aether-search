@@ -1,4 +1,4 @@
-Written against v0.4.1.
+Written against v0.4.2.
 
 `{{ aether_search }}` is the search page's logic, kept out of its Antlers. The package's `index` view calls it; a host that builds its own page from the same pieces can too. Each method is called as `{{ aether_search:<method> }}`, and a method that takes parameters receives them as tag parameters (`:active="$search_scope"`).
 

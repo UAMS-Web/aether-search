@@ -1,4 +1,4 @@
-Written against v0.4.1.
+Written against v0.4.2.
 
 A search scope is one search index, a label and the collections it covers. It is defined once, in the `tabs`, `tab_collections` and `labels` settings, and everything else reads those: the tabs, the `?index=` allow-list on the page and on the suggestions route, and the result-type labels. Adding or renaming a scope is one edit.
 
