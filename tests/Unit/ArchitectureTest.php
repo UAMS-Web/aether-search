@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use UAMSWeb\Aether\Search\External\ExternalResults;
 use UAMSWeb\Aether\Search\External\ExternalResultsProviders;
 use UAMSWeb\Aether\Search\Tests\Support\Arch\KnownViolations;
@@ -34,9 +37,9 @@ arch('the add-on makes no network or filesystem call')
         'stream_socket_client',
         'unlink',
         'mkdir',
-        'Illuminate\Support\Facades\Http',
-        'Illuminate\Support\Facades\Storage',
-        'Illuminate\Support\Facades\File',
+        Http::class,
+        Storage::class,
+        File::class,
     ]);
 
 arch('the external results classes use only the add-on, the container and configuration')
@@ -50,7 +53,7 @@ arch('the add-on calls no insecure function')->preset()->security();
 // Controls: the same matchers see each kind of name where one is used
 arch('the network and filesystem check sees a function call and a facade where they are used')
     ->expect(KnownViolations::class)
-    ->toUse(['file_get_contents', 'Illuminate\Support\Facades\Http']);
+    ->toUse(['file_get_contents', Http::class]);
 
 arch('the allow-list sees a helper function where one is called')
     ->expect(ExternalResults::class)
