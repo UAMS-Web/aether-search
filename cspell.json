@@ -19,7 +19,7 @@
     "overrides": [
         {
             // Laravel's `assertDontSee()` method name.
-            "filename": "tests/Integration/SearchPageTest.php",
+            "filename": "tests/Integration/SearchPage*Test.php",
             "words": ["Dont"]
         },
         {
