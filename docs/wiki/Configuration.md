@@ -1,5 +1,3 @@
-Written against v0.4.2.
-
 Every setting lives in `config/aether-search.php`. Publish it to the application with:
 
 ```bash

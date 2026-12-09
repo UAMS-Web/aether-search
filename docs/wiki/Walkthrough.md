@@ -1,5 +1,3 @@
-Written against v0.4.2.
-
 By the end of this page you will have a search page at `/search` that lists results from your search index, with a second type tab and a label above each result of that type.
 
 It assumes the add-on is installed (see [Installation (README)](https://github.com/UAMS-Web/aether-search#installation)) on a Statamic install whose `config/statamic/search.php` defines the `default` index over some collections, and that the index has been built.

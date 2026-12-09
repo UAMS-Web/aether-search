@@ -1,7 +1,5 @@
 Aether Search adds a search page, type-ahead suggestions and the `{{ aether_search }}` tag to a Statamic site. It is part of the Aether ecosystem of UAMS Statamic add-ons. The page is a plain GET form over the search indexes the host already defines, with type tabs, a "this site or all sites" choice, pagination and an optional scoped-subtree mode. It adds no search index of its own.
 
-Written against v0.4.2.
-
 This wiki holds the walkthrough, the guides, the reference and troubleshooting. The [README](https://github.com/UAMS-Web/aether-search#readme) keeps the overview, the requirements and installation.
 
 ## Getting started

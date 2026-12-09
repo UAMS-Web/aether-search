@@ -1,5 +1,3 @@
-Written against v0.4.2.
-
 `{{ aether_search }}` is the search page's logic, kept out of its Antlers. The package's `index` view calls it; a host that builds its own page from the same pieces can too. Each method is called as `{{ aether_search:<method> }}`, and a method that takes parameters receives them as tag parameters (`:active="$search_scope"`).
 
 Values the tag returns are fixed strings, come from configuration, or are configured site handles, and none echoes the request unescaped, so they are safe in an href or an attribute. The one value taken from the request, `query`, is escaped as Statamic's `get` variable escapes it.
