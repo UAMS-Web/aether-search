@@ -1,5 +1,3 @@
-Written against v0.4.2.
-
 One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
 
 - [The application fails to boot naming an unknown external results provider](#the-application-fails-to-boot-naming-an-unknown-external-results-provider)

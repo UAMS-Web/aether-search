@@ -1,5 +1,3 @@
-Written against v0.4.2.
-
 A host changes how a result looks one type at a time, and wraps the page in its own markup with named partials. Both leave the rest of the package's views in place.
 
 ## Give one result type its own card

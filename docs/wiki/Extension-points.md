@@ -1,5 +1,3 @@
-Written against v0.4.2.
-
 Four interfaces let a host decide what the package cannot, and a fifth lets it add an external search provider. Each has a default that needs no host code. The package binds a default only when the application has not bound its own, and the application binds while registering, before any provider boots, so bind in a service provider's `register()`.
 
 ## The four seams
