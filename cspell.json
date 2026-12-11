@@ -65,6 +65,8 @@
         "build/**",
         "dist/**",
         "storage/**",
+        // Git-ignored Stache files the test suite writes.
+        "tests/__fixtures__/**",
         "bootstrap/cache/**",
         "**/*.lock",
         "package-lock.json",
