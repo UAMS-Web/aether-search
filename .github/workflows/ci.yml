@@ -79,8 +79,9 @@ jobs:
       # `docs/DECISIONS.md`.
       windows-jobs: pest
       mutate-paths: src
-      # `tests/Feature/` is host-bound and cannot run here.
-      changed-tests-paths: tests/Unit tests/Integration tests/Overriding
+      # `tests/Feature/` is host-bound and cannot run here. The support and fixture directories
+      # hold no tests; naming them keeps the pull request's copies in the comparison tree.
+      changed-tests-paths: tests/Unit tests/Integration tests/Overriding tests/Support tests/Fixtures
 
   # The chain checks the emoji sweep; it does not check the decision log.
   decision-log:
