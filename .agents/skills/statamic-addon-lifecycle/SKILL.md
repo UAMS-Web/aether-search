@@ -68,7 +68,13 @@ follow for the command, and this section is corrected.
    edited by hand. It reads the API only, so it runs from any checkout that holds the
    `repository-settings` skill, and it needs `main` to exist, so it follows the first push. Until
    it is applied, nothing prevents a direct push to `main`. A session may run the plan and report
-   it; it does not run `--apply`.
+   it; it does not run `--apply`. The command also turns GitHub Actions on when it reads disabled
+   (`UAMS-Web/uams-claude-skills#1179`), before it sets the `required_checks` values, because a
+   repository with Actions off runs no workflow and every pull request waits on checks nothing
+   reports. Confirm a workflow actually ran from the first pull request, not from the settings page:
+   `gh api repos/UAMS-Web/<repo>/actions/runs'?event=pull_request&per_page=5' --jq '.total_count'`
+   is not 0 (the `repository-settings` skill, *Applying the standard to a new add-on or plugin*,
+   item 5).
 5. **Session.** Add the add-on to `shared/manifest.json` in `UAMS-Web/uams-claude-skills` with the
    same profile set as the existing add-ons (copy the `aether-multisite-forms` entry, including
    its `exclude` for `rules/running-boost-update` and `labels`), and `public: true` with
@@ -192,7 +198,8 @@ and the session reports the reading and stops.
    more than `0` (a sync pull request is open and not yet merged).
 
 3. **The CI pin is the current tag. Session.** The pin is a release tag of the shared workflow
-   that `ci.yml` names, and Dependabot does not move it.
+   that `ci.yml` names. Dependabot may offer the move as a pull request; check the pin here rather
+   than wait for it.
 
    ```bash
    gh api repos/UAMS-Web/$R/contents/.github/workflows/ci.yml --jq .content | base64 -d | grep -oE 'uams-ci-workflows/[^ ]+@v[0-9.]+'
