@@ -15,7 +15,7 @@ It adds no search index of its own: the indexes are the host's `config/statamic/
 
 ## Requirements
 
-The add-on needs PHP 8.4 or later and Statamic 6.35 or later, matching `composer.json`. `tests/Unit/ReadmeTest.php` fails when this README drifts from those floors.
+The add-on needs PHP 8.4 or later and Statamic 6.43.2 or later, matching `composer.json`. `tests/Unit/ReadmeTest.php` fails when this README drifts from those floors.
 
 ## Installation
 

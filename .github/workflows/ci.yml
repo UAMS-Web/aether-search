@@ -8,11 +8,16 @@ name: CI
 # round). The shared setup lives in `.github/actions/setup/action.yml`.
 #
 # - The pinned reference: `uses:` names a tag, never a branch, so a change to the shared chain
-#   reaches this repository only when the tag here moves. Dependabot does not move it.
-# - Inputs: `linux-only: true` keeps every job on `ubuntu-latest`, as this workflow ran before the
-#   call. Dropping it adds Windows and macOS legs to the jobs the chain classifies for all three
-#   platforms (`mutate-ignore`, `mutate`, `pest`); that is a separate decision from this file.
-#   `mutate-paths` is the path the `mutate` job selects changed PHP files from.
+#   reaches this repository only when the tag here moves. Dependabot offers that move in a pull
+#   request.
+# - Runner legs: every job runs on `ubuntu-latest`, and the chain's `pest` job on `windows-latest`
+#   too (`windows-jobs: pest`), because parallel Pest workers have failed in ways only Windows
+#   shows. No job runs on macOS. `docs/DECISIONS.md` records the choice. `linux-only` is `true` by
+#   default in the chain, so dropping the line changes nothing; `linux-only: false` would add
+#   Windows and macOS legs to `mutate-ignore` and `pest`. The `mutate` shards run on
+#   `ubuntu-latest` whatever a caller passes.
+# - `mutate-paths` is the path the `mutate` job selects changed PHP files from.
+#   `changed-tests-paths` are the test directories compared against the base branch's source.
 # - The chain's checks report as `checks / <job name> (<operating system>)`.
 #
 # RUN_REMOTE_CI: budget kill-switch.
@@ -52,9 +57,11 @@ on:
   schedule:
     - cron: '17 7 * * 1'
 
-# A new push to a pull request cancels that pull request's stale run.
+# A new push to a pull request cancels that pull request's stale run. Every other run (a push to
+# `main`, a schedule, a dispatch) gets a group keyed on its commit, so a later push cannot cancel it
+# while it is pending.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
@@ -68,7 +75,12 @@ jobs:
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.29.1
     with:
       linux-only: true
+      # Parallel Pest workers have failed in ways only Windows shows; see RUNNER LEGS above and
+      # `docs/DECISIONS.md`.
+      windows-jobs: pest
       mutate-paths: src
+      # `tests/Feature/` is host-bound and cannot run here.
+      changed-tests-paths: tests/Unit tests/Integration tests/Overriding
 
   # The chain checks the emoji sweep; it does not check the decision log.
   decision-log:
@@ -85,7 +97,27 @@ jobs:
           node-version: '22'
 
       # Fails, naming the two entries, when docs/DECISIONS.md is out of order.
-      - run: node scripts/check-decision-log-order.mjs
+      - run: node .claude/skills/decision-log/scripts/check-decision-log-order.mjs
+
+  audit:
+    name: Composer audit (locked packages)
+    runs-on: ubuntu-latest
+    # Budget kill-switch: see the RUN_REMOTE_CI note in the header.
+    if: vars.RUN_REMOTE_CI != 'false'
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+
+      # Reads `composer.lock`, so it needs no install. It fails on any advisory in a locked package
+      # that `composer.json` does not ignore, on a pull request, a push and the schedule.
+      # `--abandoned=ignore` leaves abandoned-package reports out: they are not security advisories.
+      - run: composer audit --locked --abandoned=ignore
 
   scripts:
     name: Guard-script tests (vitest)
@@ -95,9 +127,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      # `@statamic/cms` is a `file:` link into `vendor/statamic/cms`, so `npm ci` needs Composer's
-      # install first.
-      - uses: ./.github/actions/setup
 
       - uses: actions/setup-node@v7
         with:
@@ -183,8 +212,10 @@ jobs:
         with:
           php-version: '8.4'
 
+      # Test-only resolve of the oldest allowed versions, which advisories would otherwise rule
+      # out. Nothing installed here ships; every other install still blocks them.
       - name: Lower statamic/cms and its dependencies to their lowest allowed versions
-        run: composer update statamic/cms --prefer-lowest --with-all-dependencies --no-interaction --no-progress
+        run: composer update statamic/cms --prefer-lowest --with-all-dependencies --no-security-blocking --no-interaction --no-progress
 
       - name: Show the resolved statamic/cms
         run: composer show statamic/cms | grep -E '^(name|versions)'
@@ -232,7 +263,7 @@ jobs:
   # the call and every plain job in the file; the chain's aggregate-needs job fails when one is missing.
   ci:
     name: CI
-    needs: [checks, decision-log, scripts, built-assets, parallel-safe, compatibility-lowest, compatibility-php85, spell]
+    needs: [checks, decision-log, audit, scripts, built-assets, parallel-safe, compatibility-lowest, compatibility-php85, spell]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

@@ -10,7 +10,7 @@ See the [`design-decision-forks`](../.claude/rules/design-decision-forks.md) rul
 
 ## How to add an entry
 
-Oldest first, one entry per closed decision, so **a new entry is appended to the end of the file**. Keep it terse; the issue carries the depth. Each entry is preceded by exactly one blank line, which `scripts/check-decision-log-order.mjs` enforces along with the date order. The file is marked `merge=union` in `.gitattributes`, so two branches that each append an entry merge without a conflict.
+Oldest first, one entry per closed decision, so **a new entry is appended to the end of the file**. Keep it terse; the issue carries the depth. Each entry is preceded by exactly one blank line, which `.claude/skills/decision-log/scripts/check-decision-log-order.mjs` enforces along with the date order. The file is marked `merge=union` in `.gitattributes`, so two branches that each append an entry merge without a conflict.
 
 ```markdown
 ## YYYY-MM-DD: <short decision title> (<#issue or area>)
@@ -83,3 +83,27 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Control-panel-configurable scopes, decided against in `UAMS-Web/uams-statamic#162`. Deriving a tab's collections from the index configuration: `searchables` can be a wildcard or a custom searchable, so the map is stated.
 
 **Companion.** `UAMS-Web/aether-search#12`, `UAMS-Web/uams-statamic#475`.
+
+---
+
+## 2026-12-14: The `statamic/cms` floor is `^6.43.2` (#152)
+
+**Decision.** `composer.json` requires `statamic/cms` `^6.43.2`. Every UAMS-Web repository raises its floor to the same version, by the repository owner's decision.
+
+**Why.** The version in use is on the 6.43 line or later, and `uams-web/patches-statamic-cms` pins an exact 6.43 release, so the older releases the earlier constraint allowed were not tested.
+
+**Rejected.** Keeping `^6.35`: it promises releases nothing installs.
+
+**Companion.** `UAMS-Web/aether-search#152`, `UAMS-Web/statamic-addon-template#197`.
+
+---
+
+## 2026-12-14: Pest runs a Windows leg; every other job stays on Linux (#162)
+
+**Decision.** The shared chain is called with `windows-jobs: pest`. No macOS leg, and no other job leaves `ubuntu-latest`.
+
+**Why.** macOS and Windows are both supported development platforms, and two failures of parallel Pest workers are Windows-only (the license-check cache lock and the add-on manifest), which Ubuntu cannot reproduce. The repository is public, so the leg costs wall time, not billed minutes.
+
+**Rejected.** Linux only: neither failure would be seen in CI. Windows and macOS legs: no macOS-only failure is on record.
+
+**Companion.** `UAMS-Web/aether-search#162`, `UAMS-Web/aether-search#165`.

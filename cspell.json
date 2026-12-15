@@ -41,11 +41,6 @@
             // PHP-Parser node and constant names the script's rules match, and its `scanForAssertNarrowings()` function.
             "filename": "scripts/check-parallel-safe-tests.php",
             "words": ["ENCAPSED", "NULLSAFE", "Narrowings", "VARARG"]
-        },
-        {
-            // Packagist vendor and package names in the script's worked example.
-            "filename": "scripts/check-slowest-class.php",
-            "words": ["mitydigital", "sitemapamic"]
         }
     ],
     // scripts/spell.mjs reads files with --dot so .github/ and .githooks/ are checked, which also makes
