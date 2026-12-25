@@ -78,6 +78,9 @@ jobs:
       # Parallel Pest workers have failed in ways only Windows shows; see RUNNER LEGS above and
       # `docs/DECISIONS.md`.
       windows-jobs: pest
+      # Raises `statamic/cms` to the newest release the constraint allows, then runs stan and
+      # Pest, so a release that breaks the add-on on a fresh host fails here and not on a site.
+      compatibility-highest: true
       mutate-paths: src
       # `tests/Feature/` is host-bound and cannot run here. The support and fixture directories
       # hold no tests; naming them keeps the pull request's copies in the comparison tree.
