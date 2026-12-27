@@ -1,6 +1,6 @@
 `{{ aether_search }}` is the search page's logic, kept out of its Antlers. The package's `index` view calls it; a host that builds its own page from the same pieces can too. Each method is called as `{{ aether_search:<method> }}`, and a method that takes parameters receives them as tag parameters (`:active="$search_scope"`).
 
-None of the values the tag returns echoes the request unescaped. The two taken from the request, `query` and `scope_root`, are escaped. Site names, labels and the `settings` text come from configuration and are not escaped, so escape those with `| sanitize` as the package's view does.
+None of the values the tag returns echoes the request unescaped. The two taken from the request, `query` and `scope_root`, are escaped. Site names, labels and the `settings` text come from configuration and are not escaped, so escape them with `| sanitize`. The package's view escapes the scope and tab labels, the root site's name and the `settings` text. It prints a result's label as configured, so keep markup out of `labels`.
 
 ## Methods
 

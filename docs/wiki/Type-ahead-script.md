@@ -16,7 +16,7 @@ The type-ahead is a progressive enhancement: without it the search field is an o
 ## Behavior
 
 - It asks the suggestions route as the reader types, 200 milliseconds after the last keystroke, once the query has at least 2 characters, and lists the answers in a listbox under the field. The last option is always "See all results for" the query.
-- It reads `data-index`, `data-search-path`, `data-site` and `data-scope` from its element, so the suggestions search the same index, site and scope the page does, except on the external results scope, where they come from this install's own entries on every site.
+- It reads `data-index`, `data-search-path`, `data-site` and `data-scope` from its element, so the suggestions search the same index, site and scope the page does, except on the external results scope, where they come from this install's own entries on every site, and with an index that uses Statamic's `sites` key, where they come from the root site's copy of the index.
 - The field follows the ARIA 1.2 combobox pattern: ArrowDown and ArrowUp move the active option and wrap at either end, Enter follows the active option or submits the form when none is active, and Escape closes the list, then clears the query on a second press. The list closes when focus leaves the widget. A polite live region announces how many suggestions there are.
 - A suggestion's URL is followed only when it is site-relative or http(s). Anything else, such as a `javascript:` URL an editor set, is refused.
 - The scoped-subtree mode renders a plain field and no type-ahead.

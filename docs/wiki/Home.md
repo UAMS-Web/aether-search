@@ -10,7 +10,7 @@ This wiki holds the walkthrough, the guides, the reference and troubleshooting. 
 ## Guides
 
 - [Tabs, scopes and labels](Tabs-scopes-and-labels.md): add a type tab, limit it to some collections and label its results.
-- [Search across sites](Search-across-sites.md): how "This site", a tier and "All sites" behave on a multisite install.
+- [Search across sites](Search-across-sites.md): how "This site", a tier and "All of" the root site's name behave on a multisite install.
 - [Search one section](Search-one-section.md): the scoped-subtree mode.
 - [Search beyond the site](Search-beyond-the-site.md): the external results scope, with Google built in.
 - [Hide entries from suggestions](Hide-entries-from-suggestions.md): bind a visibility rule and pair it with `always_scope`.
