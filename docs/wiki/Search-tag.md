@@ -1,6 +1,6 @@
 `{{ aether_search }}` is the search page's logic, kept out of its Antlers. The package's `index` view calls it; a host that builds its own page from the same pieces can too. Each method is called as `{{ aether_search:<method> }}`, and a method that takes parameters receives them as tag parameters (`:active="$search_scope"`).
 
-Values the tag returns are fixed strings, come from configuration, or are configured site handles, and none echoes the request unescaped, so they are safe in an href or an attribute. The one value taken from the request, `query`, is escaped as Statamic's `get` variable escapes it.
+None of the values the tag returns echoes the request unescaped. The two taken from the request, `query` and `scope_root`, are escaped. Site names, labels and the `settings` text come from configuration and are not escaped, so escape those with `| sanitize` as the package's view does.
 
 ## Methods
 
@@ -20,7 +20,7 @@ Values the tag returns are fixed strings, come from configuration, or are config
 | `site` | none | The current site's handle, for the type-ahead to send back. |
 | `root_name` | none | The root site's configured name. |
 | `query` | none | The `?q=` value, escaped, or empty when absent or an array. |
-| `settings` | none | The settings the shell reads, with each partial resolved to a view that exists. |
+| `settings` | none | The settings the shell reads. Each `partials` key becomes `partial_<key>`, holding the host's view name, or the package's view when the key is unset. The host's name is not checked. |
 | `label` | `result_type`, `collection` | The configured label for the result, or empty. |
 | `card` | `result_type`, `collection` | The card view for the result: its own, else the generic card. |
 

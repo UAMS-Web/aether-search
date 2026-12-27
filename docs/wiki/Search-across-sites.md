@@ -21,7 +21,7 @@ The external results scope, when it is on, adds one more choice after these. See
 
 ## What the type-ahead does
 
-The suggestions route takes the same `site` and `scope` values as the page and resolves them the same way, so the flyout and the page cannot disagree. The type-ahead script reads `data-site` and `data-scope` from its element and sends them as `site` and `scope`.
+The suggestions route takes the same `site` and `scope` values as the page and resolves them the same way, so the flyout and the page agree. The external results scope is the exception: the page shows the provider's results, and the flyout suggests this install's own entries from every site. The type-ahead script reads `data-site` and `data-scope` from its element and sends them as `site` and `scope`.
 
 ## Reference
 
