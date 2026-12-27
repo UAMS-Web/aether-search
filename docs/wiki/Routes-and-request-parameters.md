@@ -9,10 +9,11 @@ The add-on registers two kinds of route, in `routes/web.php`, loaded by Statamic
 | `q` | Text | The query. Results render only when it is present. An array (`q[]=x`) is treated as absent. |
 | `index` | A tab's handle | The index to search. A handle that is not a tab this page shows falls back to `default`. |
 | `scope` | `site`, `tier`, `all`, or the external scope's value | How widely to search. Falls back to the site's default when the site does not offer it. |
-| `page` | Positive integer | The results page. Ten results to a page. |
+| `page` | Positive integer | The results page. |
+| `per_page` | One of the configured `per_page.options`, or the default | How many results a page holds. Any other value uses the default. |
 | The `scoped.parameter` name | Text | The scoped mode's scope root. Read only when `scoped.index` is set. |
 
-The form is a plain GET that carries `q`, `index` and, off the default scope, `scope`.
+The form is a plain GET that carries `q`, `index`, `scope` when it is not the default, and `per_page` when it is not the default. The scope, type and empty-state links carry the same values and start at the first page.
 
 ## The suggestions route
 
@@ -41,5 +42,5 @@ It returns at most 8 suggestions, only published entries, drops a hit the bound 
 
 ## Reference
 
-- [Configuration](Configuration.md): `suggestions` and `route_data`.
+- [Configuration](Configuration.md): `suggestions`, `per_page` and `route_data`.
 - [Extension points](Extension-points.md): `EntryVisibility` and `SuggestionPresenter`.

@@ -58,3 +58,23 @@ it('falls back to the default index when the scoped index has no scope root', fu
     // Expect the ordinary page on the default index
     $response->assertOk()->assertSee('name="index" value="default"', false)->assertDontSee('name="root"', false);
 });
+
+it('keeps the chosen page size and the scope root in the scoped mode', function (): void {
+    // Configure the scoped mode over an index with more matches than the smallest page holds
+    config(['aether-search.scoped' => ['index' => 'subtree', 'parameter' => 'root', 'broaden_label' => 'Search everything', 'broaden_url' => '/search'], 'aether-search.per_page' => ['default' => 1, 'options' => [1, 2]]]);
+    SearchFixtures::indexEntries([
+        ['title' => 'Cardiology clinic', 'slug' => 'cardiology-clinic'],
+        ['title' => 'Cardiology lab', 'slug' => 'cardiology-lab'],
+        ['title' => 'Cardiology ward', 'slug' => 'cardiology-ward'],
+    ], ['subtree']);
+
+    // Request the scoped index at a size that is not the default, with a root that needs encoding
+    $response = $this->get('/search?q=cardiology&index=subtree&root=a%26b&per_page=2');
+
+    // Expect the size in the form and the broaden link, and the root in the page-size links
+    $response->assertOk()
+        ->assertSee('<input type="hidden" name="per_page" value="2">', false)
+        ->assertSee('<a href="/search?q=cardiology&amp;per_page=2">Search everything</a>', false)
+        ->assertSee('href="/search?q=cardiology&amp;index=subtree&amp;root=a%26b"', false)
+        ->assertSee('href="/search?q=cardiology&amp;index=subtree&amp;root=a%26b&amp;per_page=2"', false);
+});

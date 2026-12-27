@@ -18,7 +18,7 @@ Visit `/search`. With no settings, the page renders in a plain frame: a search f
 
 ## 3. Search
 
-Type a word that appears in an entry and submit. The form is a plain GET back to `/search?q=...&index=default`. The page lists the hits for that index, ten to a page, under the heading "Search results for" followed by the query, with previous and next links when there is more than one page.
+Type a word that appears in an entry and submit. The form is a plain GET back to `/search?q=...&index=default`. The page lists the hits for that index, ten to a page unless configured otherwise, under the heading "Search results for" followed by the query, with previous and next links when there is more than one page and links that choose how many results a page holds.
 
 ## 4. Publish the configuration
 

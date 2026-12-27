@@ -21,6 +21,7 @@ Statamic merges the file into the application's config under the add-on's handle
 | `tabs` | Index handle to label | `['default' => 'All results']` | The type tabs. `default` is the unified index and the fallback for any handle not listed. Each other handle must be an index in the host's `config/statamic/search.php`. |
 | `tab_collections` | Index handle to a list of collection handles | `[]` | The collections each tab covers. Under "This site" a page shows a tab only when its site carries one of them. |
 | `labels` | Collection handle or `result_type` to label | `[]` | The label above each result, and the `type` of a suggestion. |
+| `per_page` | Array of `default`, `options` | `10`, `[10, 20, 50]` | How many results a page holds, and the sizes a reader may choose. Each is a whole number from 1 to 100. An invalid `default` falls back to `10`, an invalid option is left out, and the default is always offered. An empty `options` offers no choice. |
 | `always_scope` | A query scope's name, or `null` | `null` | A query scope every listing applies. |
 | `partials` | Array, keys below | each `null` | Host views that wrap the page. `null` uses a package view that adds no markup. |
 

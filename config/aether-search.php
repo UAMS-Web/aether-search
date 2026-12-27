@@ -69,6 +69,18 @@ return [
     'labels' => [],
 
     /*
+    | How many results a page holds. `default` applies until the reader chooses another
+    | size, and `options` lists the sizes offered under the results, carried in the URL as
+    | `?per_page=`. Each is a whole number from 1 to 100. An invalid `default` falls back to
+    | 10, an invalid option is left out, and the default is always offered. An empty
+    | `options` offers no choice.
+    */
+    'per_page' => [
+        'default' => 10,
+        'options' => [10, 20, 50],
+    ],
+
+    /*
     | The heading above the search field, and the sentence shown before a query is
     | entered. `prompt_hint` is appended to that sentence when set.
     */
