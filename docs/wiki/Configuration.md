@@ -21,7 +21,7 @@ Statamic merges the file into the application's config under the add-on's handle
 | `tabs` | Index handle to label | `['default' => 'All results']` | The type tabs. `default` is the unified index and the fallback for any handle not listed. Each other handle must be an index in the host's `config/statamic/search.php`. |
 | `tab_collections` | Index handle to a list of collection handles | `[]` | The collections each tab covers. On a sub-site, under "This site" or a tier, a page shows a tab only when a site that scope covers carries one of them. On the root site every tab shows. |
 | `labels` | Collection handle or `result_type` to label | `[]` | The label above each result, and the `type` of a suggestion. |
-| `always_scope` | A query scope's name, or `null` | `null` | A query scope every listing applies. |
+| `always_scope` | A query scope's name, or `null` | `null` | A query scope every listing applies. The suggestions do not apply it: bind `EntryVisibility` for those (see [Hide entries from suggestions](Hide-entries-from-suggestions.md)). |
 | `partials` | Array, keys below | each `null` | Host views that wrap the page. With `null`, the four wrappers add no markup, `results_header` renders an `h2`, and `pagination` renders previous and next links. |
 
 `partials` keys: `article`, `entry_content`, `results_block`, `results_row`, `results_header`, `pagination`. See [Override a card or a frame](Override-a-card-or-a-frame.md).
