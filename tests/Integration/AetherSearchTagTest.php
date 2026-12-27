@@ -302,6 +302,7 @@ it('resolves every partial to a view and reads the text and scoped settings, def
         'partial_results_row' => 'aether-search::frames/passthrough',
         'partial_results_header' => 'aether-search::frames/header',
         'partial_pagination' => 'aether-search::frames/pagination',
+        'partial_empty_results' => '',
         'always_scope' => '',
         'form_label' => 'Search',
         'placeholder' => 'Type to search…',
@@ -320,7 +321,7 @@ it('reads every configured partial, text and scoped setting as written', functio
     // Configure every setting
     tagOnSite('default');
     config([
-        'aether-search.partials' => ['article' => 'p.article', 'entry_content' => 'p.entry', 'results_block' => 'p.block', 'results_row' => 'p.row', 'results_header' => 'p.header', 'pagination' => 'p.pagination'],
+        'aether-search.partials' => ['article' => 'p.article', 'entry_content' => 'p.entry', 'results_block' => 'p.block', 'results_row' => 'p.row', 'results_header' => 'p.header', 'pagination' => 'p.pagination', 'empty_results' => 'p.empty'],
         'aether-search.text' => ['form_label' => 'Find', 'placeholder' => 'Look', 'prompt_hint' => 'Hint'],
         'aether-search.always_scope' => 'site',
         'aether-search.scoped' => ['index' => 'kb', 'parameter' => 'section', 'query_scope' => 'q', 'form_label' => 'F', 'note' => 'N', 'broaden_label' => 'B', 'broaden_url' => '/u'],
@@ -334,6 +335,7 @@ it('reads every configured partial, text and scoped setting as written', functio
         'partial_results_row' => 'p.row',
         'partial_results_header' => 'p.header',
         'partial_pagination' => 'p.pagination',
+        'partial_empty_results' => 'p.empty',
         'always_scope' => 'site',
         'form_label' => 'Find',
         'placeholder' => 'Look',

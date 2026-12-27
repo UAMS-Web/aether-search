@@ -234,6 +234,9 @@
 			    page number means something else at another size. The scoped mode keeps its scope root,
 			    decoded and encoded as the query is. #}}
 			{{ $page_size_url = $search_path + '?q=' + $q_url + '&amp;index=' + $search_index + $scope_query }}
+			{{# This search with the query left off, for the host's empty-state view to add another. The
+			    scoped mode does not pass it, since a word from outside the subtree finds nothing there. #}}
+			{{ $requery_url = $search_path + '?index=' + $search_index + $scope_query + $size_query + '&amp;q=' }}
 			{{ if $is_scoped }}
 				{{ $scope_root_url = $scope_root | decode | urlencode }}
 				{{ $page_size_url = $page_size_url + '&amp;' + $cfg.scoped_parameter + '=' + $scope_root_url }}
@@ -250,7 +253,7 @@
 						{{ elseif $is_scoped }}
 							{{ partial:aether-search::listing/results :index="$search_index" :search_site="$search_site" :query_scope="$cfg.scoped_query_scope" :scope_root="$scope_root" :all_results_url="$all_results_url" :page_size_url="$page_size_url" :always_scope="$cfg.always_scope" :pagination="$cfg.partial_pagination" }}
 						{{ else }}
-							{{ partial:aether-search::listing/results :index="$search_index" :search_site="$search_site" :all_results_url="$all_results_url" :page_size_url="$page_size_url" :wider_scope_url="$wider_scope_url" :wider_scope_label="$wider_scope_label" :always_scope="$cfg.always_scope" :pagination="$cfg.partial_pagination" }}
+							{{ partial:aether-search::listing/results :index="$search_index" :search_site="$search_site" :all_results_url="$all_results_url" :page_size_url="$page_size_url" :wider_scope_url="$wider_scope_url" :wider_scope_label="$wider_scope_label" :empty_results="$cfg.partial_empty_results" :requery_url="$requery_url" :always_scope="$cfg.always_scope" :pagination="$cfg.partial_pagination" }}
 						{{ /if }}
 					</div>
 				{{ /partial:aether-search::frames/results-row }}
