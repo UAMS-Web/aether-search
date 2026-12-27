@@ -19,7 +19,7 @@ it('shows the host view above the empty line, with the search it can repeat', fu
     // Search the news type, at a page size that is not the default, for something no page holds
     config(['aether-search.tabs' => ['default' => 'All results', 'news' => 'News']]);
     SearchFixtures::indexOnePage(['news']);
-    $html = $this->get('/search?q=tribbles&index=news&per_page=20')->assertOk()->getContent();
+    $html = $this->get('/search?q=nebula&index=news&per_page=20')->assertOk()->getContent();
 
     // Expect the view given the index, every site, and this search with its query left off
     expect($html)->toContain('<p class="host-empty">news * <a href="/search?index=news&amp;per_page=20&amp;q=another">another search</a></p>')
@@ -35,7 +35,7 @@ it('gives the host view the sites and the scope searched', function (string $que
         'health' => ['name' => 'Health', 'url' => '/', 'locale' => 'en_US'],
     ]);
 
-    $this->get('/search?q=tribbles'.$query)->assertOk()->assertSee($expected, false);
+    $this->get('/search?q=nebula'.$query)->assertOk()->assertSee($expected, false);
 })->with([
     'this site' => ['', '<p class="host-empty">default health <a href="/search?index=default&amp;q=another">'],
     'every site' => ['&scope=all', '<p class="host-empty">default * <a href="/search?index=default&amp;scope=all&amp;q=another">'],
@@ -52,12 +52,12 @@ it('does not show the host view in the scoped mode', function (): void {
     config(['aether-search.scoped' => ['index' => 'subtree', 'parameter' => 'root']]);
     SearchFixtures::indexOnePage(['subtree']);
 
-    $this->get('/search?q=tribbles&index=subtree&root=abc')->assertOk()->assertSee('No results found.')->assertDontSee('host-empty');
+    $this->get('/search?q=nebula&index=subtree&root=abc')->assertOk()->assertSee('No results found.')->assertDontSee('host-empty');
 });
 
 it('shows the empty line alone when no view is named', function (): void {
     config(['aether-search.partials.empty_results' => null]);
     SearchFixtures::indexOnePage();
 
-    $this->get('/search?q=tribbles')->assertOk()->assertSee('No results found.')->assertDontSee('host-empty');
+    $this->get('/search?q=nebula')->assertOk()->assertSee('No results found.')->assertDontSee('host-empty');
 });
