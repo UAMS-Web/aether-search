@@ -14,7 +14,7 @@ The external results scope is a "search elsewhere" choice beside "This site" and
        'enabled' => true,
        'provider' => 'google',
        'value' => 'google',
-       'label' => 'All UAMS websites',
+       'label' => 'All of our websites',
        'providers' => [
            'google' => ['engine_id' => env('GOOGLE_SEARCH_ENGINE_ID')],
        ],
@@ -35,7 +35,7 @@ By content security policy directive:
 | `connect-src` | `https://cse.google.com` |
 | `frame-src` | `https://cse.google.com` |
 
-The results view tags Google's script with the request's CSP nonce.
+The results view puts `{{ csp_nonce }}` in the `nonce` attribute of Google's script. The host provides that tag or variable; without it the attribute is empty.
 
 ## Behavior to expect
 

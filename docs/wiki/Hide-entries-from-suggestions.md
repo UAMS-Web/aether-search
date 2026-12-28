@@ -33,7 +33,7 @@ By default the type-ahead suggests every published entry the index returns. To h
 
 - A suggestion is a link, so a hit with no title or no public URL is dropped too, as is a hit that is not an entry.
 - To suggest hits that are not entries, bind a `SuggestionPresenter` that handles them and delegates the rest to the default. See [Extension points](Extension-points.md).
-- The route asks the index for twice the number of suggestions it shows and trims after the rule runs, so hidden entries do not leave the flyout short while more matches exist.
+- The route asks the index for 16 hits, twice the 8 it shows, and trims after the rule runs. With at least 16 matches, the flyout stays full unless more than 8 of those 16 are dropped. With fewer, each dropped entry can shorten it.
 
 ## Reference
 

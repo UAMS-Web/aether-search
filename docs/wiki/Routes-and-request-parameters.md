@@ -7,13 +7,13 @@ The add-on registers two kinds of route, in `routes/web.php`, loaded by Statamic
 | Parameter | Values | Effect |
 | --- | --- | --- |
 | `q` | Text | The query. Results render only when it is present. An array (`q[]=x`) is treated as absent. |
-| `index` | A tab's handle | The index to search. A handle that is not a tab this page shows falls back to `default`. |
+| `index` | A tab's handle | The index to search. A handle that is not a tab this page shows falls back to `default`, except the `scoped.index` handle when the request also carries a scope root. |
 | `scope` | `site`, `tier`, `all`, or the external scope's value | How widely to search. Falls back to the site's default when the site does not offer it. |
 | `page` | Positive integer | The results page. |
 | `per_page` | One of the configured `per_page.options`, or the default | How many results a page holds. Any other value uses the default. |
 | The `scoped.parameter` name | Text | The scoped mode's scope root. Read only when `scoped.index` is set. |
 
-The form is a plain GET that carries `q`, `index`, `scope` when it is not the default, and `per_page` when it is not the default. The scope, type and empty-state links carry the same values and start at the first page.
+The form is a plain GET that carries `q`, `index`, `scope` when it is not the default, and `per_page` when it is not the default. In the scoped mode it carries the scope root instead of `scope`. The scope, type and empty-state links carry the same values and start at the first page.
 
 ## The suggestions route
 
@@ -22,7 +22,7 @@ The form is a plain GET that carries `q`, `index`, `scope` when it is not the de
 | Parameter | Values | Effect |
 | --- | --- | --- |
 | `q` | Text of 2 to 100 characters | The query. A shorter or longer one, or one that is not valid UTF-8, returns an empty list. |
-| `index` | A tab's handle | The index to search, resolved as on the page. |
+| `index` | A tab's handle | The index to search, resolved as on the page, except that the scoped mode does not apply. |
 | `site` | A site handle | The site the reader is searching from. An unknown handle uses the current site. |
 | `scope` | As on the page | Resolved as on the page. |
 

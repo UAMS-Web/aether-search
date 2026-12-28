@@ -18,7 +18,7 @@ The scoped-subtree mode searches one part of the site, such as a guide or a know
    ],
    ```
 
-   `index` is the scoped index's handle, `parameter` the request parameter that carries the scope root, and `query_scope` the scope from step 2. `form_label`, `note`, `broaden_label` and `broaden_url` are the wording and the link back to the full search; their defaults are "Search this section", "Searches here are limited to this section.", "Search the whole site" and `/search`.
+   `index` is the scoped index's handle, `parameter` the request parameter that carries the scope root, and `query_scope` the scope from step 2. `form_label`, `note`, `broaden_label` and `broaden_url` are the wording and the link back to the full search. Set all four: setting `scoped` replaces the whole key, so one you leave out is empty rather than the package's default.
 4. Link to the page with the scoped index and a value for the parameter: `/search?index=subtree&root=<value>`.
 
 ## Behavior to expect

@@ -2,7 +2,7 @@
 
 Search for Statamic sites, part of the Aether ecosystem of UAMS Statamic add-ons.
 
-This repository was split out of [`UAMS-Web/uams-statamic`](https://github.com/UAMS-Web/uams-statamic) and is not released yet.
+This repository was split out of [`UAMS-Web/uams-statamic`](https://github.com/UAMS-Web/uams-statamic).
 
 ## What it provides
 
