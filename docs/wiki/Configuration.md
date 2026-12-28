@@ -4,13 +4,13 @@ Every setting lives in `config/aether-search.php`. Publish it to the application
 php artisan vendor:publish --tag=aether-search-config
 ```
 
-Statamic merges the file into the application's config under the add-on's handle, so `config('aether-search.tabs')` reads it. Composer merges the top level only: a key the application sets replaces the whole key, so an application that sets `tabs` lists every tab it wants. Every setting has a default that works with no application code.
+Statamic merges the file into the application's config under the add-on's handle, so `config('aether-search.tabs')` reads it. The merge covers the top level only: a key the application sets replaces the whole key, so an application that sets `tabs` lists every tab it wants. Every setting has a default that works with no application code.
 
 ## Page and routes
 
 | Key | Values | Default | Effect |
 | --- | --- | --- | --- |
-| `layout` | A layout name, or an empty string | `'layout'` | The layout the search page renders in. An empty string leaves the route without a `layout`. |
+| `layout` | A layout name, or an empty string | `'layout'` | The layout the search page renders in. With an empty string the page uses Statamic's own default layout (`statamic.system.layout`, otherwise `layout`). |
 | `route_data` | Array | `title` `'Search'`, `breadcrumb_leaf` `'Search'`, `published` `true`, `title_options` `'normal'` | The data the search routes hand the cascade. `layout` is added to it when set. |
 | `text` | Array of `form_label`, `placeholder`, `prompt_hint` | `'Search'`, `'Type to search…'`, `''` | The heading above the field, the field's placeholder, and a hint appended to the sentence shown before a query is entered. |
 
@@ -19,10 +19,10 @@ Statamic merges the file into the application's config under the add-on's handle
 | Key | Values | Default | Effect |
 | --- | --- | --- | --- |
 | `tabs` | Index handle to label | `['default' => 'All results']` | The type tabs. `default` is the unified index and the fallback for any handle not listed. Each other handle must be an index in the host's `config/statamic/search.php`. |
-| `tab_collections` | Index handle to a list of collection handles | `[]` | The collections each tab covers. Under "This site" a page shows a tab only when its site carries one of them. |
+| `tab_collections` | Index handle to a list of collection handles | `[]` | The collections each tab covers. On a sub-site, under "This site" or a tier, a page shows a tab only when a site that scope covers carries one of them. On the root site every tab shows. |
 | `labels` | Collection handle or `result_type` to label | `[]` | The label above each result, and the `type` of a suggestion. |
-| `always_scope` | A query scope's name, or `null` | `null` | A query scope every listing applies. |
-| `partials` | Array, keys below | each `null` | Host views that wrap the page. `null` uses a package view that adds no markup. |
+| `always_scope` | A query scope's name, or `null` | `null` | A query scope every listing applies. The suggestions do not apply it: bind `EntryVisibility` for those (see [Hide entries from suggestions](Hide-entries-from-suggestions.md)). |
+| `partials` | Array, keys below | each `null` | Host views that wrap the page. With `null`, the four wrappers add no markup, `results_header` renders an `h2`, and `pagination` renders previous and next links. |
 
 `partials` keys: `article`, `entry_content`, `results_block`, `results_row`, `results_header`, `pagination`. See [Override a card or a frame](Override-a-card-or-a-frame.md).
 

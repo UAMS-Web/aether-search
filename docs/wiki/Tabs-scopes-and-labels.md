@@ -23,7 +23,7 @@ A search scope is one search index, a label and the collections it covers. It is
    ],
    ```
 
-   Under "This site" (and under a tier) a page shows a tab only when its site carries at least one of the tab's collections. Under "All sites" every tab shows. A tab with no entry in `tab_collections`, and `default`, always show. A site's collections come from Statamic's site and collection configuration, so the address the site answers on does not change them.
+   On a sub-site, under "This site" or a tier, a page shows a tab only when at least one site that scope covers carries one of the tab's collections. On the root site, and under the choice that searches all sites, every tab shows. A tab with no entry in `tab_collections`, and `default`, always show. A site's collections come from Statamic's site and collection configuration, so the address the site answers on does not change them.
 4. Label the results. Each key is a collection handle, or the `result_type` of a synthetic result:
 
    ```php

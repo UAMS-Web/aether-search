@@ -84,6 +84,41 @@ it('searches every site for the external scope only when it is offered', functio
     'no engine' => [null, ['health']],
 ]);
 
+it("asks for the copy of the index that belongs to the reader's site", function (string $query, string $locale): void {
+    // Define the two sites, and expect the index to be asked for by handle and the reader's site
+    defineTwoSites();
+    $index = new FakeSearchIndex;
+    Search::shouldReceive('index')->once()->with('default', $locale)->andReturn($index);
+
+    // Ask from the site under test, over the scope under test
+    $this->getJson('/!/search/suggestions?q=cardio'.$query)->assertOk();
+
+    // Expect the search to have run on that copy
+    expect($index->searched)->toBeTrue();
+})->with([
+    // The route runs as the root site, so the reader's site is the only thing that names the copy
+    'sub-site, no scope' => ['&site=health', 'health'],
+    'sub-site, scope site' => ['&site=health&scope=site', 'health'],
+    'sub-site, wide scope' => ['&site=health&scope=all', 'health'],
+    'root site, wide scope' => ['&site=default&scope=all', 'default'],
+    'no site' => ['', 'default'],
+    'nonexistent site' => ['&site=nope', 'default'],
+]);
+
+it("asks a tab's index for the reader's site too", function (): void {
+    // Offer a tab, then expect that index to be asked for by handle and the reader's site
+    config(['aether-search.tabs' => ['default' => 'All results', 'news' => 'News']]);
+    defineTwoSites();
+    $index = new FakeSearchIndex;
+    Search::shouldReceive('index')->once()->with('news', 'health')->andReturn($index);
+
+    // Ask from the sub-site for that tab
+    $this->getJson('/!/search/suggestions?q=cardio&site=health&index=news')->assertOk();
+
+    // Expect the search to have run on that copy
+    expect($index->searched)->toBeTrue();
+});
+
 it('treats a query that is not valid UTF-8 as empty', function (): void {
     // Ask with a byte that cannot start a UTF-8 sequence
     $index = fakeIndexOnTwoSites();

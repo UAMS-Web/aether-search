@@ -12,7 +12,7 @@ resources/views/vendor/aether-search/cards/_<type>.antlers.html
 
 ## Wrap the page in host views
 
-Name host partials in the `partials` setting. Each unset key uses a package view that adds no markup:
+Name host partials in the `partials` setting. An unset wrapper (`article`, `entry_content`, `results_block`, `results_row`) adds no markup; an unset `results_header` renders an `h2`, and an unset `pagination` renders previous and next links:
 
 ```php
 'partials' => [
@@ -23,16 +23,18 @@ Name host partials in the `partials` setting. Each unset key uses a package view
 
 | Key | Wraps | Receives |
 | --- | --- | --- |
-| `article` | The form and the results | |
-| `entry_content` | The form and the results | |
-| `results_block` | The results | `block_class`, `background_color` |
-| `results_row` | The results | |
+| `article` | The form and the results | `slot` |
+| `entry_content` | The form and the results | `slot`, `content_width` |
+| `results_block` | The results | `slot`, `block_class`, `background_color` |
+| `results_row` | The results | `slot` |
 | `results_header` | The results heading | `heading`, already escaped |
 | `pagination` | Replaces the previous and next links | `paginate`, `aria_label` |
 
+The four wrappers print what they wrap with `{{ slot }}`.
+
 ## Change the layout and route data
 
-`layout` is the layout the search page renders in, and `route_data` is the data its routes hand the cascade (`title`, `breadcrumb_leaf`, `published`, `title_options`). The page is a view with no route and no entry, so `breadcrumb_leaf` supplies the trailing crumb.
+`layout` is the layout the search page renders in, and `route_data` is the data its routes hand the cascade (`title`, `breadcrumb_leaf`, `published`, `title_options`). The page is a routed view with no entry behind it, so `breadcrumb_leaf` supplies the trailing crumb.
 
 ## Override any other view
 

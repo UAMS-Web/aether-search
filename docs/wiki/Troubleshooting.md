@@ -26,9 +26,9 @@ Unknown aether-search external results provider "bing". Valid providers: google.
 
 The page says "No results found." for a word an entry contains.
 
-**Cause:** the add-on searches the host's indexes and adds none, so an index that was never built, or not rebuilt since the entry was saved, does not hold it. Statamic indexes only published entries.
+**Cause:** the add-on searches the host's indexes and adds none. The index may be out of date, its indexing jobs may still be waiting in the queue, or the word may be in a field the index does not cover: the index in Statamic's default configuration covers only `title`. Unless the index sets its own `filter`, Statamic indexes only published entries.
 
-**Fix:** run `php please search:update --all`, and confirm the entry is published and its collection is one the index covers in `config/statamic/search.php`.
+**Fix:** run `php please search:update --all`, and confirm the entry is published and its collection is one the index covers in `config/statamic/search.php`. Check that the index's `fields` include the field that holds the word. If indexing is queued, make sure a queue worker is running.
 
 ## A tab throws when it is opened
 
@@ -42,9 +42,9 @@ Opening a tab raises an error from the search index instead of listing results.
 
 A tab the root site shows is missing under "This site" on a sub-site.
 
-**Cause:** the tab has an entry in `tab_collections`, and the sub-site carries none of the collections listed. Under "This site" and a tier, a tab shows only when the site carries one of its collections.
+**Cause:** the tab has an entry in `tab_collections`, and no site the scope covers carries any of the collections listed. By default "This site" covers the sub-site alone.
 
-**Fix:** add the collection to the sub-site in Statamic's site and collection configuration, or change `tab_collections`. Under "All sites" every tab shows.
+**Fix:** add the collection to the sub-site in Statamic's site and collection configuration, or change `tab_collections`. Under "All of" the root site's name every tab shows.
 
 ## The external results choice does not appear
 
@@ -63,7 +63,7 @@ Typing in the field shows no list.
 - The script is not registered with Alpine, so the field behaves as a plain input. Submitting the form still works.
 - The query has fewer than 2 or more than 100 characters, or is not valid UTF-8. The route answers with an empty list.
 - The matching entries are unpublished, have no title or public URL, or the bound `EntryVisibility` refuses them.
-- The index has not been built.
+- The index is out of date, or its indexing jobs have not run.
 
 **Fix:** register the script ([Type-ahead script](Type-ahead-script.md)), then request `/!/search/suggestions?q=<word>` directly and read the JSON it answers.
 

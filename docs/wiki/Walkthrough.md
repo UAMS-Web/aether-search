@@ -10,7 +10,7 @@ Run:
 php please search:update --all
 ```
 
-The add-on searches the host's indexes and adds none, so an index that was never built returns nothing.
+The add-on searches the host's indexes and adds none. Statamic builds a missing index on its first search, but it does so during that request or in the queue, so build it first.
 
 ## 2. Open the page
 
@@ -26,7 +26,7 @@ Type a word that appears in an entry and submit. The form is a plain GET back to
 php artisan vendor:publish --tag=aether-search-config
 ```
 
-This copies `config/aether-search.php` into the application. Composer merges the file at the top level only, so a key the application sets replaces that whole key.
+This copies `config/aether-search.php` into the application. The file is merged with the package's at the top level only, so a key the application sets replaces that whole key.
 
 ## 5. Add a type tab
 
