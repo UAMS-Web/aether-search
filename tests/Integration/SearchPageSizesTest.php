@@ -204,3 +204,40 @@ it('offers no choice of size when the smallest page holds every result', functio
         ->assertSee('Cardiology clinic 01')
         ->assertDontSee('aria-label="Results per page"', false);
 });
+
+it('keeps twenty to a page when the reader chooses it under the results and then switches type and scope', function (): void {
+    // Two sites, a second type tab over the same entries and more matches than twenty
+    readSearchPageOnSubSite();
+    config(['aether-search.tabs' => ['default' => 'All results', 'people' => 'People']]);
+    $entries = [];
+    for ($number = 1; $number <= 22; $number++) {
+        $entries[] = ['title' => sprintf('Cardiology clinic %02d', $number), 'slug' => sprintf('cardiology-%02d', $number), 'site' => 'health'];
+    }
+    SearchFixtures::indexEntries($entries, ['people']);
+
+    // Follow only links the previous page rendered, by their text
+    $follow = function (string $from, string $text): string {
+        preg_match_all('~<a\b[^>]*\bhref="([^"]*)"[^>]*>(.*?)</a>~s', $from, $links, PREG_SET_ORDER);
+        $hrefs = [];
+        foreach ($links as [, $href, $label]) {
+            if (trim(strip_tags($label)) === $text) {
+                $hrefs[] = html_entity_decode($href);
+            }
+        }
+        expect($hrefs)->toHaveCount(1);
+
+        return (string) $this->get($hrefs[0])->assertOk()->getContent();
+    };
+    $rows = static fn (string $html): int => substr_count($html, 'class="stretched-link"');
+
+    // Start at the default size
+    $page = (string) $this->get('/search?q=cardiology')->assertOk()->getContent();
+    expect($rows($page))->toBe(10);
+
+    // Choose twenty, then switch the type, then the scope both ways
+    foreach (['20', 'People', 'All of Main', 'All results', 'This site'] as $choice) {
+        $page = $follow($page, $choice);
+        expect($rows($page))->toBe(20, "after choosing {$choice}")
+            ->and($page)->toContain('Page 1 of 2');
+    }
+});
