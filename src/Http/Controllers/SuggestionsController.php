@@ -85,7 +85,7 @@ final class SuggestionsController
         $index = $scopes->index($request->query('index'), $siteHandle, $scope);
 
         if ($length >= self::MIN_QUERY_LENGTH && $length <= self::MAX_QUERY_LENGTH) {
-            $suggestions = $this->suggest($query, $index, $scopes->sites($siteHandle, $scope));
+            $suggestions = $this->suggest($query, $index, $siteHandle, $scopes->sites($siteHandle, $scope));
         }
 
         return new JsonResponse([
@@ -120,13 +120,19 @@ final class SuggestionsController
      * Asks for twice {@see LIMIT} and trims after shaping, so a dropped hit does not leave the
      * flyout short while more matches exist.
      *
+     * The route runs as the root site, so Statamic's current site is not the reader's. The reader's
+     * site is passed as the index's locale, which makes an index that keeps a copy for each site
+     * answer from the copy the results page reads for the same request, whatever the scope covers.
+     * An index without `sites` has one copy, and Statamic ignores the locale for it.
+     *
+     * @param  string  $siteHandle  The handle of the site the reader is on.
      * @param  list<string>|null  $sites  The handles of the sites to search, or null for every site.
      * @return list<array{title: string, url: string, type: string}>
      */
-    private function suggest(string $query, string $handle, ?array $sites): array
+    private function suggest(string $query, string $handle, string $siteHandle, ?array $sites): array
     {
         /** @var Index $index */
-        $index = Search::index($handle);
+        $index = Search::index($handle, $siteHandle);
         $index->ensureExists();
 
         /** @var QueryBuilder $builder */
