@@ -43,6 +43,11 @@
 {{ $scope_query = $scope_param ? ( '&amp;scope=' + $scope_param ) : '' }}
 {{ $search_site = {aether_search:sites :active="$search_scope"} }}
 
+{{# The page size the reader chose, one of the configured sizes, never the raw `get:per_page`.
+    `$size_query` is the `&per_page=` pair for a link, empty at the default size. #}}
+{{ $size_param = {aether_search:per_page_param} }}
+{{ $size_query = $size_param ? ( '&amp;per_page=' + $size_param ) : '' }}
+
 {{# The external results scope (Google, say): the provider renders the results in place, so the type
     tabs and the site listing do not apply. Never true for the scoped-subtree index. #}}
 {{ $is_external = {aether_search:is_external :scope="$search_scope" :index="$search_index"} }}
@@ -87,7 +92,7 @@
 						    `data-index` is the validated active tab (never the raw `get:index`).
 						    Every binding names a property or method, never an inline expression,
 						    because the host runs the @alpinejs/csp build. #}}
-						<div class="site-search-typeahead position-relative" x-data="siteSearchTypeahead" data-index="{{ $search_index }}" data-search-path="{{ $search_path }}" data-site="{{ aether_search:site }}" data-scope="{{ $scope_param }}" @click.outside="close" @focusout="onFocusOut">
+						<div class="site-search-typeahead position-relative" x-data="siteSearchTypeahead" data-index="{{ $search_index }}" data-search-path="{{ $search_path }}" data-site="{{ aether_search:site }}" data-scope="{{ $scope_param }}" data-per-page="{{ $size_param }}" @click.outside="close" @focusout="onFocusOut">
 							<input
 								type="search"
 								class="form-control form-control-lg"
@@ -151,6 +156,10 @@
 						<input type="hidden" name="scope" value="{{ $scope_param }}">
 					{{ /if }}
 				{{ /if }}
+				{{# Carry the chosen page size, so a refined query keeps it. #}}
+				{{ if $size_param }}
+					<input type="hidden" name="per_page" value="{{ $size_param }}">
+				{{ /if }}
 				<div class="col-12 col-md-auto">
 					{{# `text-nowrap`: the button never wraps. #}}
 					<button type="submit" class="btn btn-primary btn-lg btn-block text-nowrap">Search</button>
@@ -174,7 +183,7 @@
 				<ul class="nav nav-pills site-search-tabs-list">
 					{{ aether_search:options :active="$search_scope" :index="$search_index" }}
 						<li class="nav-item">
-							<a class="nav-link{{ if is_active }} active{{ /if }}" href="{{ $search_path }}?{{ $tab_query }}index={{ target_index }}{{ if param }}&amp;scope={{ param }}{{ /if }}"{{ if is_active }} aria-current="page"{{ /if }}>{{ label | sanitize }}</a>
+							<a class="nav-link{{ if is_active }} active{{ /if }}" href="{{ $search_path }}?{{ $tab_query }}index={{ target_index }}{{ if param }}&amp;scope={{ param }}{{ /if }}{{ $size_query }}"{{ if is_active }} aria-current="page"{{ /if }}>{{ label | sanitize }}</a>
 						</li>
 					{{ /aether_search:options }}
 				</ul>
@@ -185,7 +194,7 @@
 					<ul class="nav nav-pills site-search-tabs-list">
 						{{ aether_search:tabs :active="$search_index" }}
 							<li class="nav-item">
-								<a class="nav-link{{ if is_active }} active{{ /if }}" href="{{ $search_path }}?{{ $tab_query }}index={{ handle }}{{ $scope_query }}"{{ if is_active }} aria-current="page"{{ /if }}>{{ label | sanitize }}</a>
+								<a class="nav-link{{ if is_active }} active{{ /if }}" href="{{ $search_path }}?{{ $tab_query }}index={{ handle }}{{ $scope_query }}{{ $size_query }}"{{ if is_active }} aria-current="page"{{ /if }}>{{ label | sanitize }}</a>
 							</li>
 						{{ /aether_search:tabs }}
 					</ul>
@@ -198,7 +207,7 @@
 		{{ if $is_scoped }}
 			<p class="site-search-scope-note text-muted text-center mb-4">
 				{{ $cfg.scoped_note | sanitize }}
-				<a href="{{ $cfg.scoped_broaden_url | sanitize }}?q={{ $q_url }}">{{ $cfg.scoped_broaden_label | sanitize }}</a>.
+				<a href="{{ $cfg.scoped_broaden_url | sanitize }}?q={{ $q_url }}{{ $size_query }}">{{ $cfg.scoped_broaden_label | sanitize }}</a>.
 			</p>
 		{{ /if }}
 
@@ -212,14 +221,22 @@
 			{{ $results_heading = 'Search results for &ldquo;' + $results_query + '&rdquo;' }}
 			{{# Offered from a scoped empty state, with the same decoded and encoded query as the tab
 			    links; `&amp;` separates the params. #}}
-			{{ $all_results_url = $search_path + '?q=' + $q_url + '&amp;index=default' + $scope_query }}
+			{{ $all_results_url = $search_path + '?q=' + $q_url + '&amp;index=default' + $scope_query + $size_query }}
 			{{# The wider scope, offered from the empty state on "This site" and on a tier. #}}
 			{{ $wider_scope_url = '' }}
 			{{ $wider_scope_label = '' }}
 			{{ if ($search_scope == 'site' || $search_scope == 'tier') && ! $is_scoped }}
-				{{ $wider_scope_url = $search_path + '?q=' + $q_url + '&amp;index=' + $search_index + '&amp;scope=all' }}
+				{{ $wider_scope_url = $search_path + '?q=' + $q_url + '&amp;index=' + $search_index + '&amp;scope=all' + $size_query }}
 				{{ $root_site_name = {aether_search:root_name} }}
 				{{ $wider_scope_label = 'all of ' + ($root_site_name | sanitize) }}
+			{{ /if }}
+			{{# This search without a page size, for the links that choose one. They drop `page`, since a
+			    page number means something else at another size. The scoped mode keeps its scope root,
+			    decoded and encoded as the query is. #}}
+			{{ $page_size_url = $search_path + '?q=' + $q_url + '&amp;index=' + $search_index + $scope_query }}
+			{{ if $is_scoped }}
+				{{ $scope_root_url = $scope_root | decode | urlencode }}
+				{{ $page_size_url = $page_size_url + '&amp;' + $cfg.scoped_parameter + '=' + $scope_root_url }}
 			{{ /if }}
 			{{ partial:aether-search::frames/results-block :host="$cfg.partial_results_block" block_class="site-search-results" background_color="bg-gray" }}
 				{{ partial:aether-search::frames/results-row :host="$cfg.partial_results_row" }}
@@ -231,9 +248,9 @@
 							{{ $external = {aether_search:external} }}
 							{{ partial :src="$external.view" :settings="$external.settings" }}
 						{{ elseif $is_scoped }}
-							{{ partial:aether-search::listing/results :index="$search_index" :search_site="$search_site" :query_scope="$cfg.scoped_query_scope" :scope_root="$scope_root" :all_results_url="$all_results_url" :always_scope="$cfg.always_scope" :pagination="$cfg.partial_pagination" }}
+							{{ partial:aether-search::listing/results :index="$search_index" :search_site="$search_site" :query_scope="$cfg.scoped_query_scope" :scope_root="$scope_root" :all_results_url="$all_results_url" :page_size_url="$page_size_url" :always_scope="$cfg.always_scope" :pagination="$cfg.partial_pagination" }}
 						{{ else }}
-							{{ partial:aether-search::listing/results :index="$search_index" :search_site="$search_site" :all_results_url="$all_results_url" :wider_scope_url="$wider_scope_url" :wider_scope_label="$wider_scope_label" :always_scope="$cfg.always_scope" :pagination="$cfg.partial_pagination" }}
+							{{ partial:aether-search::listing/results :index="$search_index" :search_site="$search_site" :all_results_url="$all_results_url" :page_size_url="$page_size_url" :wider_scope_url="$wider_scope_url" :wider_scope_label="$wider_scope_label" :always_scope="$cfg.always_scope" :pagination="$cfg.partial_pagination" }}
 						{{ /if }}
 					</div>
 				{{ /partial:aether-search::frames/results-row }}

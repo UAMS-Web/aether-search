@@ -20,6 +20,10 @@ None of the values the tag returns echoes the request unescaped. The two taken f
 | `site` | none | The current site's handle, for the type-ahead to send back. |
 | `root_name` | none | The root site's configured name. |
 | `query` | none | The `?q=` value, escaped, or empty when absent or an array. |
+| `per_page` | none | How many results a page holds: the `?per_page=` value when it is a size on offer, otherwise the configured default. |
+| `per_page_param` | none | The `per_page` query value for that size, empty at the default. |
+| `offers_page_sizes` | `total` | Whether a listing of `total` results has a page size worth choosing: more than one is on offer, and the smallest does not hold every result. |
+| `page_sizes` | none | The sizes on offer, each with `size`, `param` and `is_active`. |
 | `settings` | none | The settings the shell reads. Each `partials` key becomes `partial_<key>`, holding the host's view name, or the package's view when the key is unset. The host's name is not checked. |
 | `label` | `result_type`, `collection` | The configured label for the result, or empty. |
 | `card` | `result_type`, `collection` | The card view for the result: its own, else the generic card. |
@@ -29,4 +33,4 @@ None of the values the tag returns echoes the request unescaped. The two taken f
 ## Reference
 
 - [Configuration](Configuration.md): the settings the tag reads.
-- [Routes and request parameters](Routes-and-request-parameters.md): the query strings behind `query`, `active`, `active_index` and `scope_root`.
+- [Routes and request parameters](Routes-and-request-parameters.md): the query strings behind `query`, `active`, `active_index`, `per_page` and `scope_root`.

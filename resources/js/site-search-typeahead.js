@@ -45,12 +45,15 @@ export const LISTBOX_ID = 'site-search-suggestions';
  * @param {object} [target]  Where the page is.
  * @param {string} [target.path]  The current site's search path.
  * @param {string} [target.scope]  The `scope` value; empty at the default scope.
+ * @param {string} [target.perPage]  The `per_page` value; empty at the default page size.
  * @returns {string} The results page URL.
  */
-export function allResultsUrl(query, index = 'default', { path = '/search', scope = '' } = {}) {
+export function allResultsUrl(query, index = 'default', { path = '/search', scope = '', perPage = '' } = {}) {
 	const url = `${path}?q=${encodeURIComponent(query)}&index=${encodeURIComponent(index)}`;
+	const scopeParam = scope === '' ? '' : `&scope=${encodeURIComponent(scope)}`;
+	const perPageParam = perPage === '' ? '' : `&per_page=${encodeURIComponent(perPage)}`;
 
-	return scope === '' ? url : `${url}&scope=${encodeURIComponent(scope)}`;
+	return `${url}${scopeParam}${perPageParam}`;
 }
 
 /**
@@ -171,6 +174,7 @@ export async function fetchSuggestions(fetchImpl, query, index, signal, { site =
  * @param {string} [deps.path]  The search path; otherwise read from `data-search-path`.
  * @param {string} [deps.site]  The site handle; otherwise read from `data-site`.
  * @param {string} [deps.scope]  The `scope` value; otherwise read from `data-scope`.
+ * @param {string} [deps.perPage]  The `per_page` value; otherwise read from `data-per-page`.
  * @returns {object} The component definition.
  */
 export function createSiteSearchTypeahead(deps = {}) {
@@ -195,6 +199,7 @@ export function createSiteSearchTypeahead(deps = {}) {
 		path: deps.path ?? '/search',
 		site: deps.site ?? '',
 		scope: deps.scope ?? '',
+		perPage: deps.perPage ?? '',
 		results: [],
 		answeredQuery: '',
 		open: false,
@@ -228,11 +233,16 @@ export function createSiteSearchTypeahead(deps = {}) {
 			if (deps.scope === undefined && typeof scope === 'string') {
 				this.scope = scope;
 			}
+
+			const perPage = this.$el?.dataset?.perPage;
+			if (deps.perPage === undefined && typeof perPage === 'string') {
+				this.perPage = perPage;
+			}
 		},
 
 		/** @returns {Array<object>} The rendered options. */
 		get options() {
-			return buildOptions(this.results, this.answeredQuery, this.activeIndex, this.index, { path: this.path, scope: this.scope });
+			return buildOptions(this.results, this.answeredQuery, this.activeIndex, this.index, { path: this.path, scope: this.scope, perPage: this.perPage });
 		},
 
 		/** @returns {string} `aria-expanded` for the input. */

@@ -17,6 +17,9 @@
 	@param wider_scope_url    Optional. A page url re-running the query at the wider scope, offered
 	                    from the empty state. Safe in an href, as above.
 	@param wider_scope_label  Optional. Names the wider scope in that link, already escaped.
+	@param page_size_url    Optional. A page url re-running this search with no page size, which the
+	                    page-size links add theirs to. Without it no choice is offered. Safe in an
+	                    href, as above.
 	@param pagination   Optional. The pagination partial; the package's plain one by default.
 #}}
 
@@ -27,7 +30,9 @@
 {{ /if }}
 {{ $result_site = search_site ? search_site : site:handle }}
 {{ $pagination_partial = pagination ? pagination : 'aether-search::frames/pagination' }}
-{{ search:results :index="index" :site="$result_site" :query_scope="$result_scopes" :scope_root="scope_root" as="results" paginate="10" }}
+{{# The size the reader chose, or the configured default. #}}
+{{ $page_size = {aether_search:per_page} }}
+{{ search:results :index="index" :site="$result_site" :query_scope="$result_scopes" :scope_root="scope_root" as="results" :paginate="$page_size" }}
 	{{ if no_results }}
 		{{# No matches for this query and type; nudge the reader to broaden it, with a link to the
 		    unified index when this search was scoped. #}}
@@ -43,5 +48,21 @@
 		</div>
 
 		{{ partial :src="$pagination_partial" :paginate="paginate" aria_label="Search results pagination" }}
+
+		{{# Page-size links: plain links like the tabs, offered only when a smaller page would not
+		    already hold every result. #}}
+		{{ $offers_page_sizes = {aether_search:offers_page_sizes :total="paginate:total_items"} }}
+		{{ if page_size_url && $offers_page_sizes }}
+			<nav class="site-search-page-sizes" aria-label="Results per page">
+				<ul class="nav nav-pills align-items-center">
+					<li class="nav-item mr-2" aria-hidden="true">Results per page:</li>
+					{{ aether_search:page_sizes }}
+						<li class="nav-item">
+							<a class="nav-link{{ if is_active }} active{{ /if }}" href="{{ page_size_url }}{{ if param }}&amp;per_page={{ param }}{{ /if }}"{{ if is_active }} aria-current="true"{{ /if }}>{{ size }}</a>
+						</li>
+					{{ /aether_search:page_sizes }}
+				</ul>
+			</nav>
+		{{ /if }}
 	{{ /if }}
 {{ /search:results }}

@@ -346,6 +346,15 @@ describe('the component', () => {
 		expect(component.options.at(-1).url).toBe('/health/search?q=card&index=people&scope=all');
 	});
 
+	it('keeps the page size the reader chose, read from the element', async () => {
+		const component = createSiteSearchTypeahead({ fetchImpl: fetchReturning(SUGGESTIONS), navigate: vi.fn(), debounceMs: DEBOUNCE_MS });
+		component.$el = { dataset: { scope: 'all', perPage: '20' } };
+		component.init();
+		await typeAndSettle(component, 'card');
+
+		expect(component.options.at(-1).url).toBe('/search?q=card&index=default&scope=all&per_page=20');
+	});
+
 	it('asks for the sites the page searches', async () => {
 		const fetchImpl = fetchReturning(SUGGESTIONS);
 		const component = createSiteSearchTypeahead({ fetchImpl, navigate: vi.fn(), site: 'health', scope: 'all' });

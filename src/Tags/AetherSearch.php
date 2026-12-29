@@ -14,6 +14,7 @@ use Statamic\Tags\Parameters;
 use Statamic\Tags\Tags;
 use UAMSWeb\Aether\Search\Contracts\ResponseAllowance;
 use UAMSWeb\Aether\Search\External\ExternalResults;
+use UAMSWeb\Aether\Search\Support\PageSizes;
 use UAMSWeb\Aether\Search\Support\SearchScopes;
 
 /**
@@ -313,6 +314,50 @@ class AetherSearch extends Tags
     }
 
     /**
+     * How many results a page holds: the requested `?per_page=` when it is a size on offer,
+     * otherwise the configured default.
+     */
+    public function perPage(): int
+    {
+        return $this->pageSizeChoices()->resolve(request()->query('per_page'));
+    }
+
+    /**
+     * The `per_page` query value for the page's size, empty when it is the default.
+     */
+    public function perPageParam(): string
+    {
+        return $this->perPageParamFor($this->perPage());
+    }
+
+    /**
+     * Whether to offer the reader a choice of page size for a listing of `total` results: there is
+     * more than one size, and the smallest does not already hold every result.
+     */
+    public function offersPageSizes(): bool
+    {
+        $sizes = $this->pageSizeChoices()->all();
+
+        return count($sizes) > 1 && $this->parameters()->int('total') > $sizes[0];
+    }
+
+    /**
+     * The page sizes on offer, each marked against the page's own.
+     *
+     * @return list<array{size: int, param: string, is_active: bool}>
+     */
+    public function pageSizes(): array
+    {
+        $active = $this->perPage();
+
+        return array_map(fn (int $size): array => [
+            'size' => $size,
+            'param' => $this->perPageParamFor($size),
+            'is_active' => $size === $active,
+        ], $this->pageSizeChoices()->all());
+    }
+
+    /**
      * The settings the shell reads, with every partial resolved to a view that exists.
      *
      * A hard `{config:...}` read does not work inside a view, so the shell reads its settings here.
@@ -453,6 +498,14 @@ class AetherSearch extends Tags
     }
 
     /**
+     * The `per_page` query value that selects a page size, empty for the default.
+     */
+    private function perPageParamFor(int $size): string
+    {
+        return $size === $this->pageSizeChoices()->default() ? '' : (string) $size;
+    }
+
+    /**
      * Whether the reader is on the root site.
      */
     private function onRootSite(): bool
@@ -466,6 +519,14 @@ class AetherSearch extends Tags
     private function siteHandle(): string
     {
         return $this->site();
+    }
+
+    /**
+     * The page sizes registry.
+     */
+    private function pageSizeChoices(): PageSizes
+    {
+        return app(PageSizes::class);
     }
 
     /**
