@@ -38,7 +38,7 @@ Publish `config/aether-search.php` and read the comment above each setting. With
 - `labels`: the result-type label shown above each result, by collection handle (or a synthetic result's `result_type`).
 - `text`: the form label, placeholder and the hint shown before a query.
 - `layout` and `route_data`: the layout the page renders in and the data its routes hand the cascade.
-- `partials`: the host views that wrap the page. `article` and `entry_content` wrap the form and the results; `results_block`, `results_row` and `results_header` wrap only the results; `pagination` replaces the plain previous and next links. Left unset, each is a package view that adds no markup.
+- `partials`: the host views that wrap the page. `article` and `entry_content` wrap the form and the results; `results_block`, `results_row` and `results_header` wrap only the results; `pagination` replaces the plain previous and next links. Left unset, each is a package view that adds no markup. `empty_results` is shown above the "No results found" line, and nothing is when it is unset.
 - `scoped`: the scoped-subtree mode, off until `index` is set. Requesting that index with a value in the `parameter` request parameter searches one subtree through `query_scope`, a query scope the host registers, and replaces the tabs with hidden fields.
 - `per_page`: how many results a page holds (`default`, 10) and the sizes a reader may choose instead (`options`, 10, 20 and 50), carried in the URL as `?per_page=`. Each is a whole number from 1 to 100.
 - `always_scope`: a query scope every listing applies, such as one that hides entries the reader may not open.

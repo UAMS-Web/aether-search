@@ -100,6 +100,11 @@ return [
     | (given `block_class` and `background_color`), `results_row` and
     | `results_header` (given `heading`, already escaped). `pagination` is given
     | `paginate` and `aria_label`.
+    |
+    | `empty_results` is shown above the "No results found" line, and nothing is when it
+    | is `null`. It is given `index`, `site` (`*` or site handles joined by `|`) and
+    | `requery_url`, a link to the same search that ends in `q=`, so a host can offer
+    | another query. The scoped mode does not show it.
     */
     'partials' => [
         'article' => null,
@@ -108,6 +113,7 @@ return [
         'results_row' => null,
         'results_header' => null,
         'pagination' => null,
+        'empty_results' => null,
     ],
 
     /*

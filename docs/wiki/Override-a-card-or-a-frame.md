@@ -29,6 +29,21 @@ Name host partials in the `partials` setting. An unset wrapper (`article`, `entr
 | `results_row` | The results | `slot` |
 | `results_header` | The results heading | `heading`, already escaped |
 | `pagination` | Replaces the previous and next links | `paginate`, `aria_label` |
+| `empty_results` | Nothing: it is added above the "No results found" line | `index`, `site`, `requery_url` |
+
+## Add to the empty state
+
+`empty_results` names a view shown when a search finds nothing, for example to suggest another query. No package view stands in for it. It receives:
+
+- `index`: the index searched.
+- `site`: `*` for every site, or the handles of the sites searched, joined by `|`.
+- `requery_url`: a link to the same search, with its type, scope and page size, that ends in `q=`. Add a query that is encoded for a URL.
+
+```antlers
+<p>Did you mean <a href="{{ requery_url }}cardiology">cardiology</a>?</p>
+```
+
+The scoped mode does not show the view.
 
 The four wrappers print what they wrap with `{{ slot }}`.
 

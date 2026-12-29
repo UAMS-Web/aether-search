@@ -358,7 +358,7 @@ class AetherSearch extends Tags
     }
 
     /**
-     * The settings the shell reads, with every partial resolved to a view that exists.
+     * The settings the shell reads, with every partial that wraps the page resolved to a view that exists.
      *
      * A hard `{config:...}` read does not work inside a view, so the shell reads its settings here.
      *
@@ -379,7 +379,11 @@ class AetherSearch extends Tags
         $text = config('aether-search.text');
         $text = is_array($text) ? $text : [];
 
+        // The empty state shows the host's view only when one is named
+        $emptyResults = $partials['empty_results'] ?? null;
+
         return $resolved + [
+            'partial_empty_results' => is_string($emptyResults) ? $emptyResults : '',
             'always_scope' => is_string($always) ? $always : '',
             'form_label' => $this->text($text, 'form_label', 'Search'),
             'placeholder' => $this->text($text, 'placeholder', 'Type to search…'),

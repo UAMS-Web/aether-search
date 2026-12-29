@@ -25,7 +25,7 @@ Statamic merges the file into the application's config under the add-on's handle
 | `always_scope` | A query scope's name, or `null` | `null` | A query scope every listing applies. The suggestions do not apply it: bind `EntryVisibility` for those (see [Hide entries from suggestions](Hide-entries-from-suggestions.md)). |
 | `partials` | Array, keys below | each `null` | Host views that wrap the page. With `null`, the four wrappers add no markup, `results_header` renders an `h2`, and `pagination` renders previous and next links. |
 
-`partials` keys: `article`, `entry_content`, `results_block`, `results_row`, `results_header`, `pagination`. See [Override a card or a frame](Override-a-card-or-a-frame.md).
+`partials` keys: `article`, `entry_content`, `results_block`, `results_row`, `results_header`, `pagination`, `empty_results`. See [Override a card or a frame](Override-a-card-or-a-frame.md).
 
 ## Scoped-subtree mode
 

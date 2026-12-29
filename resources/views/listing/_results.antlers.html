@@ -20,6 +20,10 @@
 	@param page_size_url    Optional. A page url re-running this search with no page size, which the
 	                    page-size links add theirs to. Without it no choice is offered. Safe in an
 	                    href, as above.
+	@param empty_results  Optional. A host view shown above the "No results found" line, given `index`,
+	                    `site` (the `search_site` below) and `requery_url`.
+	@param requery_url  Optional. This search with an empty query, for that view to add an encoded one
+	                    to. Without it the view is not shown. Safe in an href, as above.
 	@param pagination   Optional. The pagination partial; the package's plain one by default.
 #}}
 
@@ -35,7 +39,10 @@
 {{ search:results :index="index" :site="$result_site" :query_scope="$result_scopes" :scope_root="scope_root" as="results" :paginate="$page_size" }}
 	{{ if no_results }}
 		{{# No matches for this query and type; nudge the reader to broaden it, with a link to the
-		    unified index when this search was scoped. #}}
+		    unified index when this search was scoped. The host's own view, if any, comes first. #}}
+		{{ if empty_results && requery_url }}
+			{{ partial :src="empty_results" :index="index" :site="$result_site" :requery_url="requery_url" }}
+		{{ /if }}
 		<p class="search-results-empty text-muted">No results found. Try a different search term{{ if index != 'default' && all_results_url }} or <a href="{{ all_results_url }}">search all results</a>{{ /if }}{{ if wider_scope_url }} or <a href="{{ wider_scope_url }}">search {{ wider_scope_label }}</a>{{ /if }}.</p>
 	{{ else }}
 		{{# One full-width result per row (not a grid): the cards fill their container because this
