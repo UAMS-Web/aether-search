@@ -183,8 +183,9 @@ class AetherSearch extends Tags
     {
         $url = $this->currentSite()->url();
 
-        // Statamic's tidy applies the host's trailing-slash setting, which a hand-joined address would miss
-        return URL::tidy(rtrim(URL::makeRelative(is_string($url) ? $url : '/'), '/').'/search');
+        // Statamic's tidy collapses the doubled slash a site URL's own trailing slash leaves, and applies the host's
+        // trailing-slash setting, which a hand-joined address would miss
+        return URL::tidy(URL::makeRelative(is_string($url) ? $url : '/').'/search');
     }
 
     /**
