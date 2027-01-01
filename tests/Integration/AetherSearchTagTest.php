@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Http\Request;
 use Statamic\Facades\Site;
+use Statamic\Facades\URL;
 use UAMSWeb\Aether\Search\Contracts\ResponseAllowance;
 use UAMSWeb\Aether\Search\Tags\AetherSearch;
 use UAMSWeb\Aether\Search\Tests\Support\RecordingAllowance;
@@ -169,6 +170,24 @@ it('builds the search path from the current site url', function (string $site, s
 })->with([
     'the root site' => ['default', '/search'],
     'a sub-site' => ['health', '/health/search'],
+]);
+
+it('ends the search path in a slash when the host enforces trailing slashes', function (string $site, string $expected): void {
+    tagOnSite($site);
+    URL::enforceTrailingSlashes();
+
+    try {
+        $path = aetherTag()->path();
+    } finally {
+        URL::enforceTrailingSlashes(false);
+    }
+
+    // Expect a query string appended as the views do to land on the search page
+    expect($path)->toBe($expected)
+        ->and($path.'?q=card')->toBe($expected.'?q=card');
+})->with([
+    'the root site' => ['default', '/search/'],
+    'a sub-site' => ['health', '/health/search/'],
 ]);
 
 it('names the root site, and nothing when its name is not a string', function (): void {
