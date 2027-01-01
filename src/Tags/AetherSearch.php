@@ -176,13 +176,15 @@ class AetherSearch extends Tags
     }
 
     /**
-     * The current site's search page path, such as `/search` or `/health/search`.
+     * The current site's search page path, such as `/search` or `/health/search`, ending in a slash where the
+     * host enforces trailing slashes.
      */
     public function path(): string
     {
         $url = $this->currentSite()->url();
 
-        return rtrim(URL::makeRelative(is_string($url) ? $url : '/'), '/').'/search';
+        // Statamic's tidy applies the host's trailing-slash setting, which a hand-joined address would miss
+        return URL::tidy(rtrim(URL::makeRelative(is_string($url) ? $url : '/'), '/').'/search');
     }
 
     /**
